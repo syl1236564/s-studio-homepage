@@ -144,21 +144,28 @@
   .stat .more{margin-top:10px;font-size:12px;font-weight:700;color:var(--muted)}
   .modal-bg{position:fixed;inset:0;background:rgba(7,13,24,.6);z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
   .modal-bg.open{display:flex}
-  .promo-bg{position:fixed;inset:0;background:rgba(7,13,24,.62);z-index:410;display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .3s ease}
+  .promo-bg{position:fixed;inset:0;background:rgba(7,13,24,.68);z-index:410;display:none;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s ease}
   .promo-bg.open{display:flex}
   .promo-bg.show{opacity:1}
-  .promo-card{position:relative;width:100%;max-width:400px;background:linear-gradient(160deg,var(--navy-900),var(--navy-950));color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-lg);padding:38px 28px 22px;text-align:center;box-shadow:var(--shadow-lg);transform:translateY(12px);transition:transform .3s ease}
+  .promo-card{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:linear-gradient(160deg,var(--navy-900),var(--navy-950));color:#fff;border:1px solid rgba(226,164,137,.45);border-radius:var(--radius-lg);padding:34px 26px 16px;text-align:center;box-shadow:0 0 0 4px rgba(201,123,84,.12),0 24px 60px rgba(0,0,0,.5);transform:translateY(12px) scale(.97);transition:transform .3s ease}
   .promo-bg.show .promo-card{transform:none}
-  .promo-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:rgba(255,255,255,.6);font-size:18px;cursor:pointer;border-radius:50%}
+  .promo-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:rgba(255,255,255,.6);font-size:18px;cursor:pointer;border-radius:50%}
   .promo-x:hover{color:#fff;background:rgba(255,255,255,.08)}
-  .promo-eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--copper-400)}
-  .promo-title{font-size:30px;font-weight:800;line-height:1.3;margin:10px 0 6px}
-  .promo-title em{font-style:normal;background:linear-gradient(135deg,var(--copper-400),var(--copper-600));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .promo-sub{font-size:15.5px;color:rgba(255,255,255,.75);margin-bottom:24px}
-  .promo-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:15px 20px;border-radius:var(--radius-pill);background:linear-gradient(135deg,var(--copper-400),var(--copper-700));color:#fff;font-weight:800;font-size:15.5px;text-decoration:none;transition:.2s}
+  .promo-badge{display:inline-block;padding:7px 15px;border-radius:var(--radius-pill);background:linear-gradient(135deg,var(--copper-400),var(--copper-700));font-size:14px;font-weight:800;letter-spacing:.04em}
+  .promo-lead{font-size:24px;font-weight:800;margin-top:16px;line-height:1.2}
+  .promo-big{font-size:76px;font-weight:900;line-height:1.05;letter-spacing:-.02em;background:linear-gradient(135deg,var(--copper-400),var(--copper-600));-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 6px}
+  .promo-sub{font-size:17px;font-weight:700;color:rgba(255,255,255,.88);margin-bottom:18px}
+  .promo-prices{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;text-align:left}
+  .promo-row{display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(255,255,255,.07);border-radius:12px}
+  .promo-row .pn{font-size:16px;font-weight:800;flex:0 0 92px}
+  .promo-row .po{font-size:14px;color:rgba(255,255,255,.5);text-decoration:line-through;flex:1;text-align:right}
+  .promo-row .pa{font-size:14px;color:var(--copper-400)}
+  .promo-row .ps{font-size:22px;font-weight:900;color:var(--copper-400);flex:0 0 auto}
+  .promo-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:18px 20px;border-radius:var(--radius-pill);background:linear-gradient(135deg,var(--copper-400),var(--copper-700));color:#fff;font-weight:800;font-size:17px;text-decoration:none;transition:.2s}
   .promo-cta:hover{transform:translateY(-2px)}
-  .promo-skip{margin-top:14px;border:0;background:none;color:rgba(255,255,255,.55);font-size:13px;cursor:pointer;padding:10px;font-family:var(--sans)}
+  .promo-skip{margin-top:10px;border:0;background:none;color:rgba(255,255,255,.55);font-size:13px;cursor:pointer;padding:10px;font-family:var(--sans)}
   .promo-skip:hover{color:#fff}
+  @media(max-width:460px){.promo-card{padding:34px 18px 14px}.promo-big{font-size:62px}.promo-lead{font-size:21px}.promo-row{padding:12px 12px;gap:6px}.promo-row .pn{flex-basis:76px;font-size:14.5px}.promo-row .po{font-size:12.5px;white-space:nowrap}.promo-row .ps{font-size:18.5px;white-space:nowrap}}
   .modal-card{background:#fff;border-radius:var(--radius-lg);max-width:440px;width:100%;padding:32px;position:relative;box-shadow:var(--shadow-lg)}
   .modal-card .x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:0;background:var(--ice-100);cursor:pointer;font-size:16px;color:var(--sub)}
   .modal-card h3{font-size:20px;margin-bottom:12px}
@@ -1156,9 +1163,15 @@
 <div class="promo-bg" id="promoPopup" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
   <div class="promo-card">
     <button class="promo-x" id="promoClose" type="button" aria-label="닫기">✕</button>
-    <div class="promo-eyebrow">OPEN EVENT</div>
-    <h3 class="promo-title" id="promoTitle">오픈 기념<br><em>30% 할인</em></h3>
-    <p class="promo-sub">오픈을 맞아 한 달간 진행해요.</p>
+    <span class="promo-badge">OPEN EVENT · 11월 25일까지</span>
+    <div class="promo-lead" id="promoTitle">오픈 기념 전 구성</div>
+    <div class="promo-big">30% 할인</div>
+    <p class="promo-sub">한 달간 이 가격으로 만나보세요</p>
+    <div class="promo-prices">
+      <div class="promo-row"><span class="pn">STANDARD</span><span class="po">150,000원</span><span class="pa">→</span><span class="ps">105,000원</span></div>
+      <div class="promo-row"><span class="pn">DELUXE</span><span class="po">500,000원</span><span class="pa">→</span><span class="ps">350,000원</span></div>
+      <div class="promo-row"><span class="pn">PREMIUM</span><span class="po">750,000원~</span><span class="pa">→</span><span class="ps">525,000원~</span></div>
+    </div>
     <a class="promo-cta" id="promoCta" href="http://pf.kakao.com/_HJXaX" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
     <button class="promo-skip" id="promoSkip" type="button">오늘 하루 보지 않기</button>
   </div>
@@ -1352,7 +1365,8 @@
     promo.addEventListener('click',e=>{ if(e.target===promo) closePromo(); });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape' && promo.classList.contains('open')) closePromo(); });
     new MutationObserver(()=>{ if(document.body.classList.contains('subpage-open')) closePromo(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
-    setTimeout(openPromo,2500);
+    if(Date.now()>new Date('2026-11-25T23:59:59+09:00').getTime()) return; // 이벤트 종료(11/25) 후에는 표시 안 함
+    openPromo();
   })();
 
   // 플로팅 문의 버튼 + 빠른 문의 모달

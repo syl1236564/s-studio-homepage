@@ -144,6 +144,21 @@
   .stat .more{margin-top:10px;font-size:12px;font-weight:700;color:var(--muted)}
   .modal-bg{position:fixed;inset:0;background:rgba(7,13,24,.6);z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
   .modal-bg.open{display:flex}
+  .promo-bg{position:fixed;inset:0;background:rgba(7,13,24,.62);z-index:410;display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .3s ease}
+  .promo-bg.open{display:flex}
+  .promo-bg.show{opacity:1}
+  .promo-card{position:relative;width:100%;max-width:400px;background:linear-gradient(160deg,var(--navy-900),var(--navy-950));color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-lg);padding:38px 28px 22px;text-align:center;box-shadow:var(--shadow-lg);transform:translateY(12px);transition:transform .3s ease}
+  .promo-bg.show .promo-card{transform:none}
+  .promo-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:rgba(255,255,255,.6);font-size:18px;cursor:pointer;border-radius:50%}
+  .promo-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .promo-eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--copper-400)}
+  .promo-title{font-size:30px;font-weight:800;line-height:1.3;margin:10px 0 6px}
+  .promo-title em{font-style:normal;background:linear-gradient(135deg,var(--copper-400),var(--copper-600));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .promo-sub{font-size:15.5px;color:rgba(255,255,255,.75);margin-bottom:24px}
+  .promo-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:15px 20px;border-radius:var(--radius-pill);background:linear-gradient(135deg,var(--copper-400),var(--copper-700));color:#fff;font-weight:800;font-size:15.5px;text-decoration:none;transition:.2s}
+  .promo-cta:hover{transform:translateY(-2px)}
+  .promo-skip{margin-top:14px;border:0;background:none;color:rgba(255,255,255,.55);font-size:13px;cursor:pointer;padding:10px;font-family:var(--sans)}
+  .promo-skip:hover{color:#fff}
   .modal-card{background:#fff;border-radius:var(--radius-lg);max-width:440px;width:100%;padding:32px;position:relative;box-shadow:var(--shadow-lg)}
   .modal-card .x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:0;background:var(--ice-100);cursor:pointer;font-size:16px;color:var(--sub)}
   .modal-card h3{font-size:20px;margin-bottom:12px}
@@ -1138,6 +1153,17 @@
 
 <button type="button" id="floatContactBtn" class="float-contact-btn">상담 신청</button>
 
+<div class="promo-bg" id="promoPopup" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+  <div class="promo-card">
+    <button class="promo-x" id="promoClose" type="button" aria-label="닫기">✕</button>
+    <div class="promo-eyebrow">OPEN EVENT</div>
+    <h3 class="promo-title" id="promoTitle">오픈 기념<br><em>30% 할인</em></h3>
+    <p class="promo-sub">오픈을 맞아 한 달간 진행해요.</p>
+    <a class="promo-cta" id="promoCta" href="http://pf.kakao.com/_HJXaX" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+    <button class="promo-skip" id="promoSkip" type="button">오늘 하루 보지 않기</button>
+  </div>
+</div>
+
 <div class="modal-bg" id="quickContactModal">
   <div class="modal-card wide">
     <button class="x" id="quickModalClose" aria-label="닫기">✕</button>
@@ -1305,6 +1331,29 @@
       mailAccTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
   }
+
+  // 히어로(메인 화면) 오픈 기념 팝업
+  (function(){
+    const promo=document.getElementById('promoPopup');
+    if(!promo) return;
+    const KEY='sstudio_promo_hide_until';
+    function hiddenToday(){ try{ return Date.now()<Number(localStorage.getItem(KEY)||0); }catch(e){ return false; } }
+    function hideForToday(){ try{ const t=new Date(); t.setHours(24,0,0,0); localStorage.setItem(KEY,String(t.getTime())); }catch(e){} }
+    function closePromo(){ promo.classList.remove('show'); setTimeout(()=>promo.classList.remove('open'),300); }
+    function openPromo(){
+      if(document.body.classList.contains('subpage-open') || hiddenToday()) return;
+      promo.classList.add('open');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>promo.classList.add('show')));
+      document.getElementById('promoClose').focus();
+    }
+    document.getElementById('promoClose').addEventListener('click',closePromo);
+    document.getElementById('promoSkip').addEventListener('click',()=>{ hideForToday(); closePromo(); });
+    document.getElementById('promoCta').addEventListener('click',closePromo);
+    promo.addEventListener('click',e=>{ if(e.target===promo) closePromo(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && promo.classList.contains('open')) closePromo(); });
+    new MutationObserver(()=>{ if(document.body.classList.contains('subpage-open')) closePromo(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
+    setTimeout(openPromo,2500);
+  })();
 
   // 플로팅 문의 버튼 + 빠른 문의 모달
   const floatContactBtn=document.getElementById('floatContactBtn');
